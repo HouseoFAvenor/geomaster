@@ -40,13 +40,48 @@ const neighbors = [
 ];
 
 const lessons = [
-  "N, NO, O, SO, S, SW, W, NW im Uhrzeigersinn. Merksatz: Nie Ohne Seife Waschen.",
-  "Titel: Thema. Legende: Zeichen, Farben, Symbole. Maßstab: Verkleinerung. Maßstabsleiste: grafische Entfernung. Suchgitter: Planquadrate, z. B. B2. Gradnetz: Koordinaten.",
-  "1 : 100.000 bedeutet 1 cm = 1 km. Kartenentfernung in cm × Maßstabszahl ÷ 100.000 = Entfernung in km.",
-  "Inhaltsverzeichnis: Karten nach Themen und Regionen. Register: Orte alphabetisch mit Seiten- und oft Suchgitterangabe.",
-  "Breite: 0° am Äquator bis 90° N/S. Länge: 0° am Nullmeridian bis 180° O/W. Insgesamt 180° Breitenspanne und 360° Längenspanne. Der Äquator ist der längste Breitenkreis; Richtung Pole werden sie kürzer. Meridiane sind gleich lang und verbinden die Pole. Erst Breite, dann Länge angeben. Beispiel laut Checkliste: Usingen ungefähr 50° N / 8° O.",
-  "Lerne alle 16 Bundesländer mit ihren Hauptstädten.",
-  "Deutschland hat neun Nachbarländer. Lerne ihre Hauptstädte und ungefähre Lage."
+  {
+    memorize: ['Haupthimmelsrichtungen im Uhrzeigersinn: Norden (N), Osten (O), Süden (S), Westen (W). Merksatz: Nie Ohne Seife Waschen.', 'Nebenhimmelsrichtungen: Nordosten (NO), Südosten (SO), Südwesten (SW), Nordwesten (NW).'],
+    apply: 'Auf einer Karte die Richtung von einem Ort zu einem anderen bestimmen.',
+    explanation: 'Schau zuerst auf die Kompassrose oder den Nordpfeil. Wenn Norden oben ist, liegt Osten rechts, Süden unten und Westen links. Die Nebenrichtungen liegen dazwischen. Beginne beim Ausgangsort und schau, wohin du gehen müsstest.',
+    example: 'Die Burg liegt direkt über dem Dorf. Bei Norden oben liegt die Burg nördlich vom Dorf. Läge sie oben rechts, wäre es Nordosten.'
+  },
+  {
+    memorize: ['Sechs Kartenelemente: Titel, Legende, Maßstab, Maßstabsleiste, Suchgitter und Gradnetz-Angaben (Koordinaten).', 'Aufgabe der Legende: Sie erklärt Zeichen, Farben und Symbole der Karte.'],
+    apply: 'Das Planquadrat eines Ortes bestimmen und einen Ort anhand eines Planquadrats finden.',
+    explanation: 'Der Titel nennt das Kartenthema. Maßstab und Maßstabsleiste helfen, echte Entfernungen abzulesen. Das Suchgitter teilt diese Beispielkarte in Spalten mit Buchstaben und Zeilen mit Zahlen. Gradnetz-Angaben nutzen geografische Breite und Länge.',
+    example: 'Das Dorf liegt in Spalte B und Zeile 2. Schreibe zuerst den Buchstaben, dann die Zahl: B2.'
+  },
+  {
+    memorize: ['Ein Maßstab zeigt, wie stark die Wirklichkeit auf der Karte verkleinert ist.', '1 : 100.000 bedeutet: 1 cm auf der Karte entspricht 100.000 cm in Wirklichkeit, also 1 km.'],
+    apply: 'Kartenstrecken in Zentimetern messen, mit der Maßstabszahl multiplizieren und das Ergebnis in Meter oder Kilometer umrechnen.',
+    explanation: '1. Miss die Strecke auf der Karte in Zentimetern. 2. Multipliziere die gemessenen Zentimeter mit der Zahl hinter dem Doppelpunkt. Das Ergebnis ist in Zentimetern. 3. Teile durch 100 für Meter oder durch 100.000 für Kilometer.',
+    example: '4 cm auf einer Karte im Maßstab 1 : 50.000: 4 × 50.000 = 200.000 cm = 2.000 m = 2 km.'
+  },
+  {
+    memorize: ['Inhaltsverzeichnis: Karten sind nach Themen und Regionen geordnet.', 'Register: Ortsnamen stehen alphabetisch. Daneben stehen die Seite und oft ein Planquadrat.'],
+    apply: 'Entscheiden, wo du nachschlägst, und den gefundenen Eintrag im Atlas nutzen.',
+    explanation: 'Suchst du eine Karte zu einem Thema oder einer Region, beginne im Inhaltsverzeichnis. Suchst du einen bestimmten Ort, beginne im Register und schlage danach die angegebene Seite auf.',
+    example: 'Für „Europas Klima“ nutzt du das Inhaltsverzeichnis. Ein beispielhafter Registereintrag „Usingen 24 C3“ führt dich auf Seite 24 zum Planquadrat C3.'
+  },
+  {
+    memorize: ['Äquator = 0° Breite, Nordpol = 90° N, Südpol = 90° S, Nullmeridian = 0° Länge.', 'Die Breitenspanne beträgt 180° (90° nach Norden und 90° nach Süden). Die Längenspanne beträgt 360° (180° nach Osten und 180° nach Westen).', 'Der Äquator ist der längste Breitenkreis. Breitenkreise werden zu den Polen kürzer. Alle Meridiane sind gleich lang und verlaufen von Pol zu Pol.', 'Koordinaten in der Reihenfolge Breite, dann Länge angeben.'],
+    apply: 'Nordpol, Südpol, Äquator und Nullmeridian in einer Abbildung beschriften. Die Koordinaten einer Stadt ablesen und zu gegebenen Koordinaten eine Stadt finden.',
+    explanation: 'Die Breite wird vom Äquator nach Norden oder Süden gemessen. Die Länge wird vom Nullmeridian nach Osten oder Westen gemessen. Um eine Stadt zu finden, folge dem Breitenkreis und dem Meridian bis zu ihrem Schnittpunkt.',
+    example: 'Usingen liegt etwa bei 50,3° N und 8,5° O. Auf deiner Checkliste steht als grobe Angabe 50° N / 8° O. Die erste Zahl beschreibt die Lage nördlich des Äquators, die zweite die Lage östlich des Nullmeridians.'
+  },
+  {
+    memorize: ['Alle 16 Bundesländer und ihre Landeshauptstädte. Lerne die vollständige Liste unten als Paare.'],
+    apply: 'Zu einem Bundesland die Landeshauptstadt nennen. Nutze die Karte, um dir die Bundesländer einzuprägen.',
+    explanation: 'Die Landeshauptstadt ist der Sitz der Landesregierung. Bei den Stadtstaaten Berlin, Bremen und Hamburg heißen Bundesland und Hauptstadt gleich.',
+    example: 'Hessen → Wiesbaden. Decke zum Lernen die rechte Spalte der Tabelle ab und sag die Hauptstadt laut, bevor du nachsiehst.'
+  },
+  {
+    memorize: ['Alle neun Nachbarländer Deutschlands mit ihren Hauptstädten. Lerne auch ihre ungefähre Lage zu Deutschland aus der Tabelle unten.'],
+    apply: 'Die neun Nachbarländer auf der Karte zeigen und ihre Lage mit Himmelsrichtungen beschreiben.',
+    explanation: 'Beginne bei Deutschland. Gehe auf der Karte im Uhrzeigersinn um die Grenze, vom Norden über den Osten und Süden wieder nach Westen. So kannst du die Nachbarländer der Reihe nach abrufen.',
+    example: 'Dänemark liegt nördlich von Deutschland, seine Hauptstadt ist Kopenhagen. Polen liegt östlich von Deutschland, seine Hauptstadt ist Warschau.'
+  }
 ];
 
 const bank = [

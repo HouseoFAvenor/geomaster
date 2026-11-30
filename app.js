@@ -94,7 +94,7 @@ function home() {
   get('#quick').onclick = () => navigate('Üben', () => start(shuffle(bank).slice(0,12)));
   topics.forEach((topic,i) => {
     const tile = button(get('#topics'),'',()=>lesson(i),'tile');
-    tile.append(make('b',topic),make('span',summaries[i]));
+    tile.append(make('b',topic),make('span',summaries[i]),make('b','Erklärung öffnen'));
     const questions = bank.filter(q=>q.t===i);
     tile.append(make('span',questions.filter(q=>data.history[q.q]===true).length + ' / ' + questions.length + ' richtig'));
   });
@@ -105,17 +105,26 @@ function table(rows, titles) {
 }
 function lesson(i) {
   const topicExercises = bank.filter(q=>q.t===i);
-  const extras = [
-    '<p><strong>Anwendung</strong> Die Burg liegt nördlich vom Dorf, wenn sie direkt darüber eingezeichnet ist.</p><div id="diagram"></div>',
-    '<p><strong>Beispiel</strong> Das Dorf liegt in Spalte B und Zeile 2. Sein Planquadrat ist B2.</p><div id="diagram"></div>',
-    '<p><strong>Beispiel</strong> 4 cm bei 1 : 50.000 sind 200.000 cm, also 2 km.</p>',
-    '<p><strong>Beispiel</strong> „Usingen 24 C3“ bedeutet Seite 24, Planquadrat C3.</p>',
+  const diagrams = [
+    '<div id="diagram"></div>',
+    '<div id="diagram"></div>',
+    '',
+    '',
     '<figure><img class="photo" src="assets/earth.webp" alt="Apollo-17-Aufnahme der Erde mit Afrika, Wolken und Ozeanen"><figcaption>Blue Marble · NASA / Apollo 17</figcaption></figure><div id="diagram"></div><div id="citymap"></div>',
-    '<div id="diagram"></div>' + table(states,['Bundesland','Landeshauptstadt']),
-    '<div id="diagram"></div>' + table(neighbors,['Land','Hauptstadt','Ungefähre Lage'])
+    '<h2>Alle 16 Bundesländer und Hauptstädte</h2>' + table(states,['Bundesland','Landeshauptstadt']) + '<div id="diagram"></div>',
+    '<h2>Alle neun Nachbarländer und Hauptstädte</h2>' + table(neighbors,['Land','Hauptstadt','Ungefähre Lage']) + '<div id="diagram"></div>'
   ];
-  display('<small>Lernpfad</small><h1>' + topics[i] + '</h1><p>' + lessons[i] +
-    '</p><div class="actions"></div>' + extras[i]);
+  const lesson = lessons[i];
+  display(`<small>Lernpfad · Erklärung</small><h1>${topics[i]}</h1>
+    <section class="tile" aria-label="Checkliste für die Klassenarbeit">
+      <h2>Das musst du auswendig lernen</h2>
+      <ul>${keyed(lesson.memorize, item => '<li>' + item + '</li>')}</ul>
+      <h2>Das musst du können</h2>
+      <p>${lesson.apply}</p>
+    </section>
+    <section><h2>So geht’s</h2><p>${lesson.explanation}</p>
+      <h3>Beispiel</h3><p>${lesson.example}</p></section>
+    ${diagrams[i]}<div class="actions"></div>`);
   action('Thema üben',()=>navigate('Üben',()=>start(shuffle(topicExercises).slice(0,12))),'primary');
   action('Lernkarten',()=>navigate('Lernkarten',()=>cards(i)));
   action('Alle Themen',()=>navigate('Lernpfad',home));
