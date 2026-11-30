@@ -139,36 +139,12 @@ const bank = [
   {"t":6,"q":"Wo liegt Niederlande ungefähr von Deutschland aus?","a":"Nordwesten","wrong":["Südwesten","Südosten","Westen"]},
   {"t":2,"q":"1 cm auf einer Karte 1 : 50.000: Wie viele km?","a":"0.5 km","wrong":["5 km","0.05 km","1 km"]},
   {"t":2,"q":"1 cm auf einer Karte 1 : 100.000: Wie viele km?","a":"1 km","wrong":["10 km","0.1 km","2 km"]},
-  {"t":2,"q":"1 cm auf einer Karte 1 : 200.000: Wie viele km?","a":"2 km","wrong":["20 km","0.2 km","4 km"]},
-  {"t":2,"q":"1 cm auf einer Karte 1 : 500.000: Wie viele km?","a":"5 km","wrong":["50 km","0.5 km","10 km"]},
-  {"t":2,"q":"2 cm auf einer Karte 1 : 50.000: Wie viele km?","a":"1 km","wrong":["10 km","0.1 km","2 km"]},
-  {"t":2,"q":"2 cm auf einer Karte 1 : 100.000: Wie viele km?","a":"2 km","wrong":["20 km","0.2 km","4 km"]},
   {"t":2,"q":"2 cm auf einer Karte 1 : 200.000: Wie viele km?","a":"4 km","wrong":["40 km","0.4 km","8 km"]},
   {"t":2,"q":"2 cm auf einer Karte 1 : 500.000: Wie viele km?","a":"10 km","wrong":["100 km","1 km","20 km"]},
   {"t":2,"q":"3 cm auf einer Karte 1 : 50.000: Wie viele km?","a":"1.5 km","wrong":["15 km","0.15 km","3 km"]},
-  {"t":2,"q":"3 cm auf einer Karte 1 : 100.000: Wie viele km?","a":"3 km","wrong":["30 km","0.3 km","6 km"]},
-  {"t":2,"q":"3 cm auf einer Karte 1 : 200.000: Wie viele km?","a":"6 km","wrong":["60 km","0.6 km","12 km"]},
-  {"t":2,"q":"3 cm auf einer Karte 1 : 500.000: Wie viele km?","a":"15 km","wrong":["150 km","1.5 km","30 km"]},
   {"t":2,"q":"4 cm auf einer Karte 1 : 50.000: Wie viele km?","a":"2 km","wrong":["20 km","0.2 km","4 km"]},
-  {"t":2,"q":"4 cm auf einer Karte 1 : 100.000: Wie viele km?","a":"4 km","wrong":["40 km","0.4 km","8 km"]},
-  {"t":2,"q":"4 cm auf einer Karte 1 : 200.000: Wie viele km?","a":"8 km","wrong":["80 km","0.8 km","16 km"]},
-  {"t":2,"q":"4 cm auf einer Karte 1 : 500.000: Wie viele km?","a":"20 km","wrong":["200 km","2 km","40 km"]},
-  {"t":2,"q":"5 cm auf einer Karte 1 : 50.000: Wie viele km?","a":"2.5 km","wrong":["25 km","0.25 km","5 km"]},
   {"t":2,"q":"5 cm auf einer Karte 1 : 100.000: Wie viele km?","a":"5 km","wrong":["50 km","0.5 km","10 km"]},
-  {"t":2,"q":"5 cm auf einer Karte 1 : 200.000: Wie viele km?","a":"10 km","wrong":["100 km","1 km","20 km"]},
-  {"t":2,"q":"5 cm auf einer Karte 1 : 500.000: Wie viele km?","a":"25 km","wrong":["250 km","2.5 km","50 km"]},
-  {"t":2,"q":"6 cm auf einer Karte 1 : 50.000: Wie viele km?","a":"3 km","wrong":["30 km","0.3 km","6 km"]},
-  {"t":2,"q":"6 cm auf einer Karte 1 : 100.000: Wie viele km?","a":"6 km","wrong":["60 km","0.6 km","12 km"]},
-  {"t":2,"q":"6 cm auf einer Karte 1 : 200.000: Wie viele km?","a":"12 km","wrong":["120 km","1.2 km","24 km"]},
-  {"t":2,"q":"6 cm auf einer Karte 1 : 500.000: Wie viele km?","a":"30 km","wrong":["300 km","3 km","60 km"]},
-  {"t":2,"q":"7 cm auf einer Karte 1 : 50.000: Wie viele km?","a":"3.5 km","wrong":["35 km","0.35 km","7 km"]},
-  {"t":2,"q":"7 cm auf einer Karte 1 : 100.000: Wie viele km?","a":"7 km","wrong":["70 km","0.7 km","14 km"]},
-  {"t":2,"q":"7 cm auf einer Karte 1 : 200.000: Wie viele km?","a":"14 km","wrong":["140 km","1.4 km","28 km"]},
-  {"t":2,"q":"7 cm auf einer Karte 1 : 500.000: Wie viele km?","a":"35 km","wrong":["350 km","3.5 km","70 km"]},
-  {"t":2,"q":"8 cm auf einer Karte 1 : 50.000: Wie viele km?","a":"4 km","wrong":["40 km","0.4 km","8 km"]},
-  {"t":2,"q":"8 cm auf einer Karte 1 : 100.000: Wie viele km?","a":"8 km","wrong":["80 km","0.8 km","16 km"]},
   {"t":2,"q":"8 cm auf einer Karte 1 : 200.000: Wie viele km?","a":"16 km","wrong":["160 km","1.6 km","32 km"]},
-  {"t":2,"q":"8 cm auf einer Karte 1 : 500.000: Wie viele km?","a":"40 km","wrong":["400 km","4 km","80 km"]}
 ];
 
 const summaries = [
@@ -231,8 +207,6 @@ cities.forEach(([city,lat,lon,coords]) => {
     'Die Stadt liegt bei etwa ' + Math.abs(lat).toLocaleString('de-DE') + '° ' + (lat > 0 ? 'N' : 'S') +
     ' und ' + Math.abs(lon).toLocaleString('de-DE') + '° ' + (lon > 0 ? 'O' : 'W') + '.', alternatives);
 });
-states.forEach(([state,capital]) => addExercise(5,'Zeige ' + state + ' auf der Karte.',state,'states',
-  'Die Landeshauptstadt ist ' + capital + '.'));
 neighbors.forEach(([country,capital,direction]) => addExercise(6,'Zeige ' + country + ' auf der Karte.',country,'europe',
   country + ' liegt von Deutschland aus ungefähr im ' + direction + '. Die Hauptstadt ist ' + capital + '.'));
 
